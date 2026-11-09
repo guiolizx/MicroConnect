@@ -8,26 +8,26 @@
 }
 
 
-<h2 style="margin: 2rem 0;" id="ds">ÁREA DO PRODUTOR</h2>
+<h2 style="margin: 2rem 1rem;" id="ds">ÁREA DO PRODUTOR</h2>
 
 <div class="panel" style=""> 
     <div class="toppanel">
         <div class="left">
             <div class="campo">
                 <h3>Produtor</h3>
-                <h2 id="username">@Model.Produtor.Nome</h2>
+                <h2 id="username">@Model.Produtor?.Nome</h2>
             </div>
             <div class="campo">
                 <h3>CNPJ</h3>
-                <h2 id="CNPJ">@Model.Produtor.Cnpj</h2>
+                <h2 id="CNPJ">@Model.Produtor?.Cnpj</h2>
             </div>
             <div class="campo-horizontal">
                 <div class="campo">
-                    <h3>Email:</h3>
-                    <h4 id="email">@Model.Produtor.Email</h4>
+                    <h3>Email</h3>
+                    <h4 id="email">@Model.Produtor?.Email</h4>
                 </div>
                 <div class="campo">
-                    <h3>Senha:</h3>
+                    <h3>Senha</h3>
                     <h4 id="senha">***********</h4>
                 </div>
             </div>
