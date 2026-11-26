@@ -11,12 +11,13 @@
     <link rel="stylesheet" href="~/css/variables.css">
     <link rel="stylesheet" href="~/css/nav.css">
     <link rel="stylesheet" href="~/css/style.css">
-    <link rel="stylesheet" href="~/css/media.css">
     <link rel="stylesheet" href="~/css/dashboard.css">
-    <link rel="stylesheet" href="~/css/media_dashboard.css">
-<h1 class="title">Cadastre-se Produtor</h1>
+    <link rel="stylesheet" href="~/css/media.css">
+    
 
-<form class="form" asp-controller="Auth" asp-action="EditarProdutor" method="post">
+<h1 class="title">Editar Produtor</h1>
+
+<form class="formEdit" asp-controller="Auth" asp-action="EditarProdutor" method="post">
     @Html.AntiForgeryToken()
 
     <input type="hidden" asp-for="Senha" />
@@ -50,12 +51,17 @@
         </div>
     </div>
 
+    <div class="buttonsEdit">
 
-    <button style="width:auto; position: relative; left: 0;" class="saveButton" type="submit">SALVAR</button>
-    <a style="width:auto; position: relative; left: 0;" class="delButton" asp-controller="Auth" asp-action="DeleteProdutor">EXCLUIR</a>
-    <a style="width:auto; position: relative; left: 0;" asp-controller="Dashboard" asp-action="Dashboard" class="backButton">VOLTAR</a>
+    <a asp-controller="Dashboard" asp-action="Dashboard" class="backButton">VOLTAR</a>
+    <button class="saveButton" type="submit">SALVAR</button>
+    <a class="delButton" asp-controller="Auth" asp-action="DeleteProdutor">EXCLUIR</a>
+    
+    </div>
 
 </form>
+
+
 <script src="~/lib/jquery/dist/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.9/jquery.inputmask.min.js"></script>
 

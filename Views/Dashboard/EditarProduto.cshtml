@@ -12,20 +12,19 @@
     <link rel="stylesheet" href="~/css/variables.css">
     <link rel="stylesheet" href="~/css/nav.css">
     <link rel="stylesheet" href="~/css/style.css">
-    <link rel="stylesheet" href="~/css/media.css">
     <link rel="stylesheet" href="~/css/dashboard.css">
-    <link rel="stylesheet" href="~/css/media_dashboard.css">
+    <link rel="stylesheet" href="~/css/media.css">
+    
 
-<form class="form"
+<h1 class="title">Editar o produto (@Model.Nome)</h1>
+
+<form class="formEdit"
       asp-controller="Dashboard"
       asp-action="EditarProduto"
       method="post">
 
-    <h1 class="title">Editar o produto @Model.Nome</h1>
-
     <input type="hidden" asp-for="IdProduto" />
     
-
     <div class="botform">
         <label asp-for="Nome">Nome</label>
         <input asp-for="Nome" type="text" id="prod">
@@ -58,10 +57,14 @@
         </div>
     </div>
 
-    <button class="saveButton" type="submit">SALVAR</button>
-    <a class="delButton" asp-controller="Produto" asp-action="ExcluirProduto" asp-route-idProduto="@Model.IdProduto"
-                                    asp-route-idProdutor="@Model.IdProdutor">EXCLUIR</a>
+    <div class="buttonsEdit">
+
     <a asp-controller="Dashboard" asp-action="Dashboard" class="backButton">VOLTAR</a>
+    <button class="saveButton" type="submit">SALVAR</button>
+    <a class="delButton" asp-controller="Produto" asp-action="ExcluirProduto" asp-route-idProduto="@Model.IdProduto" asp-route-idProdutor="@Model.IdProdutor">EXCLUIR</a>
+
+    </div>
+
 </form>
 
 <script src="~/lib/jquery/dist/jquery.js"></script>
