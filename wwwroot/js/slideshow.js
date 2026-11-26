@@ -36,5 +36,26 @@ buttonsSlideshow.forEach((ballButton, i) => {
   });
 });
 
+const slideshowTrack = document.querySelector(".slideshow > div");
+if (slideshowTrack && images.length > 0) {
+  slideshowTrack.addEventListener("click", (event) => {
+    if (!window.matchMedia("(max-width: 768px)").matches) return;
+
+    const rect = slideshowTrack.getBoundingClientRect();
+    const offsetX = event.clientX - rect.left;
+
+    if (offsetX <= 32) {
+      clearInterval(slideshowInterval);
+      const prevIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(prevIndex);
+      startAutoSlide(intervalTimeAfterClick);
+    } else if (offsetX >= rect.width - 32) {
+      clearInterval(slideshowInterval);
+      const nextIndex = (currentIndex + 1) % images.length;
+      showImage(nextIndex);
+      startAutoSlide(intervalTimeAfterClick);
+    }
+  });
+}
 
 startAutoSlide(intervalTime);

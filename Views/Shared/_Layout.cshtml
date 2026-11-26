@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -9,27 +9,45 @@
     <style>
         @@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
     </style>
-    <link rel="stylesheet" href="~/css/variables.css">
-    <link rel="stylesheet" href="~/css/nav.css">
-    <link rel="stylesheet" href="~/css/style.css">
-    <link rel="stylesheet" href="~/css/media.css">
+    <link rel="stylesheet" href="~/css/variables.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/nav.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/media.css" asp-append-version="true">
 </head>
 <body>
     <header>
         <nav>
         <div class="nav">
-            <a asp-controller="Home" asp-action="Index"><img src="~/assets/images/logoVariante2.svg" alt="Logo"></a>
-            <div class="navList">
+            <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+                <img src="~/assets/icons/menu_hamburguer.svg" alt="Menu">
+            </button>
+            <a asp-controller="Home" asp-action="Index" class="nav-logo"><img src="~/assets/images/logoVariante2.svg" alt="Logo"></a>
+            <a asp-controller="Auth" asp-action="LoginArea" class="mobile-profile-link" aria-label="Perfil">
+                <img src="~/assets/icons/profile.svg" alt="Perfil">
+            </a>
+            <div class="navList" id="navMenu">
+                <div class="mobile-menu-header">
+                    <button type="button" class="menu-close" aria-label="Fechar menu">
+                        <img src="~/assets/icons/fechar.svg" alt="Fechar">
+                    </button>
+                    <a asp-controller="Auth" asp-action="LoginArea" class="mobile-profile-link" aria-label="Perfil">
+                        <img src="~/assets/icons/profile.svg" alt="Perfil">
+                    </a>
+                </div>
+                <a asp-controller="Home" asp-action="Index" class="mobile-full-logo">
+                    <img src="~/assets/images/logo.svg" alt="MicroConnect">
+                </a>
                 <ol class="menu">
                     <li><a asp-controller="Produto" asp-action="Produtos" class="text">Produtos</a></li>
                     <li><a asp-controller="Produto" asp-action="Produtores" class="text">Produtores</a></li>
                 </ol>
-                <div>   
+                <div class="nav-login-wrapper">   
                     <ol class="loginArea">
                         
                         <li><a asp-controller="Auth" asp-action="LoginArea" id="login" class="button">Login</a></li>
                         
                     </ol>
+                    <a asp-controller="Auth" asp-action="RegisterCliente" class="mobile-register-link">Cadastre-se</a>
                 </div>
             </div>
         </div>

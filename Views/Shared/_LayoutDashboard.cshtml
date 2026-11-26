@@ -1,8 +1,9 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MicroConnect - @ViewData["Title"]</title>
     <link rel="shortcut icon" href="~/assets/images/logoVariante2.svg" type="svg">
 
@@ -10,39 +11,58 @@
             @@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
     </style>
 
-    <link rel="stylesheet" href="~/css/variables.css">
-    <link rel="stylesheet" href="~/css/nav.css">
-    <link rel="stylesheet" href="~/css/style.css">
-    <link rel="stylesheet" href="~/css/media.css">
-    <link rel="stylesheet" href="~/css/dashboard.css">
+    <link rel="stylesheet" href="~/css/variables.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/nav.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/media.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true">
     
 </head>
 
 <body class="dashboard-body">
     <aside class="sidebar">
         <nav>
+            <div class="dash-mobile-bar">
+                <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+                    <img src="~/assets/icons/menu_hamburguer.svg" alt="Menu">
+                </button>
+                <a asp-controller="Home" asp-action="Index" class="nav-logo"><img src="~/assets/images/logoVariante2.svg" alt="Logo"></a>
+                <a asp-controller="Dashboard" asp-action="Dashboard" class="mobile-profile-link" aria-label="Perfil">
+                    <img src="~/assets/icons/profile.svg" alt="Perfil">
+                </a>
+            </div>
             <div class="logo">
                 <a asp-controller="Home" asp-action="Index"><img id="logo" src="~/assets/images/logo.svg" alt="Logo"></a>
+            </div>
+            <div class="menuDash" id="navMenu">
+                <div class="mobile-menu-header">
+                    <button type="button" class="menu-close" aria-label="Fechar menu">
+                        <img src="~/assets/icons/fechar.svg" alt="Fechar">
+                    </button>
+                    <a asp-controller="Dashboard" asp-action="Dashboard" class="mobile-profile-link" aria-label="Perfil">
+                        <img src="~/assets/icons/profile.svg" alt="Perfil">
+                    </a>
                 </div>
-                <div class="menuDash">
-                    <ol class="menuDashItems">
-                        <li><a asp-controller="Dashboard" asp-action="Reserve" class="itemDash">Cliente</a></li>
-                        <li><a asp-controller="Dashboard" asp-action="Dashboard" class="itemDash">Produtor</a></li>
-                    </ol>
-                    <ol class="logout">
-                        <li><a asp-controller="Auth" asp-action="Sair" id="logout" class="itemDash button">SAIR</a></li>
-                    </ol>
+                <a asp-controller="Home" asp-action="Index" class="mobile-full-logo">
+                    <img src="~/assets/images/logo.svg" alt="MicroConnect">
+                </a>
+                <ol class="menuDashItems">
+                    <li><a asp-controller="Dashboard" asp-action="Reserve" class="itemDash">Cliente</a></li>
+                    <li><a asp-controller="Dashboard" asp-action="Dashboard" class="itemDash">Produtor</a></li>
+                </ol>
+                <ol class="logout">
+                    <li><a asp-controller="Auth" asp-action="Sair" id="logout" class="itemDash button">SAIR</a></li>
+                </ol>
+            </div>
+        </nav>
+    </aside>
+    <div class="container Dashboard">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
 
-                </div>
-
-            </nav>
-
-        </aside>
-        <div class="container Dashboard">
-            <main role="main" class="pb-3">
-                @RenderBody()
-            </main>
-        </div>
-    </body>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
 
 </html>
