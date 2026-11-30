@@ -85,6 +85,8 @@ dotnet run
 
 Após iniciar, acesse no navegador o endereço local informado pelo terminal.
 
+<em>Senha padrao de usuario: microconnect</em>
+
 ## 🎓 Contexto acadêmico
 
 O MicroConnect faz parte de uma iniciativa acadêmica voltada ao desenvolvimento de soluções tecnológicas para situações reais.
