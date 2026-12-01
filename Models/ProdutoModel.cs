@@ -14,6 +14,7 @@ public class ProdutoModel
     [Required]
     [Column("nm_produto")]
     [StringLength(40)]
+    [MinLength(3)]
     public string Nome {get;set;}
 
     [Required]

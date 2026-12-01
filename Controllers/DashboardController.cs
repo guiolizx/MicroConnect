@@ -25,10 +25,10 @@ public class DashboardController : Controller
         var user = JsonConvert.DeserializeObject<ProdutorModel>(
             HttpContext.Session.GetString("UserProdutor")
         );
-        
-        if(user == null || string.IsNullOrEmpty(user.Cnpj))
-            return RedirectToAction("LoginProdutor","Auth");
-        
+
+        if (user == null || string.IsNullOrEmpty(user.Cnpj))
+            return RedirectToAction("LoginProdutor", "Auth");
+
         var produtoo = new ProdutoModel
         {
             IdProduto = produto.IdProduto,
@@ -43,37 +43,43 @@ public class DashboardController : Controller
             Quantidade = produto.Quantidade
         };
 
-        _produtoRepository.Edit(produtoo,rel);
+        _produtoRepository.Edit(produtoo, rel);
 
         return RedirectToAction("Dashboard");
     }
     public IActionResult EditarProduto(int id)
     {
-        Console.WriteLine(id);
-        var user = JsonConvert.DeserializeObject<ProdutorModel>(
-            HttpContext.Session.GetString("UserProdutor")
-        );
-
-        if (user == null || string.IsNullOrEmpty(user.Cnpj))
-            return RedirectToAction("LoginProdutor", "Auth");
-
-        var produto = _produtoRepository.BuscarPorId(id);
-
-        if (produto == null) return RedirectToAction("Dashboard");
-
-        var rel = _produtoRepository.BuscarRelacionamento(produto.IdProduto,user.idProdutor);
-
-        if(rel == null) return RedirectToAction("Dashboard");
-
-
-        return View(new EditarProdutoModel
+        try
         {
-            IdProdutor = user.idProdutor,
-            IdProduto = produto.IdProduto,
-            Nome = produto.Nome,
-            Safra = produto.Safra,
-            Quantidade = rel.Quantidade
-        });
+            Console.WriteLine(id);
+            var user = JsonConvert.DeserializeObject<ProdutorModel>(
+                HttpContext.Session.GetString("UserProdutor")
+            );
+
+            if (user == null || string.IsNullOrEmpty(user.Cnpj))
+                return RedirectToAction("LoginProdutor", "Auth");
+
+            var produto = _produtoRepository.BuscarPorId(id);
+
+            if (produto == null) return RedirectToAction("Dashboard");
+
+            var rel = _produtoRepository.BuscarRelacionamento(produto.IdProduto, user.idProdutor);
+
+            if (rel == null) return RedirectToAction("Dashboard");
+
+
+            return View(new EditarProdutoModel
+            {
+                IdProdutor = user.idProdutor,
+                IdProduto = produto.IdProduto,
+                Nome = produto.Nome,
+                Safra = produto.Safra,
+                Quantidade = rel.Quantidade
+            });
+        } catch
+        {
+            return RedirectToAction("LoginProdutor", "Auth");
+        }
     }
     public IActionResult Dashboard()
     {
@@ -123,6 +129,8 @@ public class DashboardController : Controller
         var produtor = JsonConvert.DeserializeObject<ProdutorModel>(sessao);
 
         if (produtor == null) return RedirectToAction("LoginProdutor", "Auth");
+
+        if (string.IsNullOrEmpty(model.Produto.Nome)) return RedirectToAction("Dashboard");
 
         _produtoRepository.Add(
             model.Produto,
